@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software in research or a published audit method, please cite it."
+title: "seo-audit-workbook"
+abstract: "Open-source SEO audit tool for Google traffic drops: crawl, Google Search Console API and live checks combined into one Excel workbook with an evidence-backed fix checklist."
+type: software
+authors:
+  - name: "Space-O Technologies"
+repository-code: "https://github.com/spcaeo/seo-audit-workbook"
+url: "https://spcaeo.github.io/seo-audit-workbook/"
+license: MIT
+version: 0.1.0
+date-released: 2026-12-04
+keywords: [seo, seo-audit, google-search-console, traffic-drop, keyword-cannibalization, technical-seo]

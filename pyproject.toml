@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "seo-audit-workbook"
+version = "0.1.0"
+description = "Find out why Google traffic fell and get an evidence-backed fix checklist as one Excel workbook: crawl + Search Console + live checks."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["seo", "audit", "google search console", "traffic drop", "core update", "excel", "cannibalization"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Environment :: Console",
+    "Topic :: Internet :: WWW/HTTP :: Site Management",
+]
+dependencies = [
+    "beautifulsoup4>=4.12",
+    "lxml>=5.0",
+    "openpyxl>=3.1",
+]
+
+[project.optional-dependencies]
+gsc = [
+    "google-auth>=2.30",
+    "google-auth-oauthlib>=1.2",
+    "requests>=2.31",
+]
+
+[project.scripts]
+seo-audit = "seo_audit.__main__:main"
+
+[project.urls]
+Homepage = "https://spcaeo.github.io/seo-audit-workbook/"
+Source = "https://github.com/spcaeo/seo-audit-workbook"
+Issues = "https://github.com/spcaeo/seo-audit-workbook/issues"
+
+[tool.setuptools]
+packages = ["seo_audit"]
+
+[tool.setuptools.package-data]
+seo_audit = ["audit.example.toml"]

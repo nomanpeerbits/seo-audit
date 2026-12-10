@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% seo %}
+<link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/logo.svg' | relative_url }}" alt="" width="30" height="30">seo-audit-workbook</a>
+  <nav aria-label="Main"><a href="{{ '/#need' | relative_url }}">What you need</a><a href="{{ '/#different' | relative_url }}">Why it's different</a><a href="{{ '/#how' | relative_url }}">How it works</a><a href="{{ '/how-it-works.html' | relative_url }}" aria-current="page">Docs</a></nav>
+  <a class="btn btn-line" href="https://github.com/spcaeo/seo-audit-workbook">GitHub</a>
+</div></header>
+<div class="wrap doc">
+  <nav class="side" aria-label="Guides">
+    <p>Guides</p>
+    {% assign guides = "how-it-works|How it decides,search-console|Search Console setup,data-files|Data files" | split: "," %}
+    {% for g in guides %}{% assign parts = g | split: "|" %}{% assign href = "/" | append: parts[0] | append: ".html" %}
+    <a href="{{ href | relative_url }}"{% if page.url == href %} aria-current="page"{% endif %}>{{ parts[1] }}</a>{% endfor %}
+    <a href="https://github.com/spcaeo/seo-audit-workbook#readme">README on GitHub</a>
+  </nav>
+  <main id="main" class="prose">
+    {{ content }}
+    <div class="next"><a href="{{ '/' | relative_url }}">Back to the overview</a><a href="https://github.com/spcaeo/seo-audit-workbook/issues">Ask a question or report a problem</a></div>
+  </main>
+</div>
+<footer class="foot"><div class="wrap">
+  <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/logo.svg' | relative_url }}" alt="" width="22" height="22">seo-audit-workbook</a>
+  <a href="https://github.com/spcaeo/seo-audit-workbook">GitHub</a><a href="https://github.com/spcaeo/seo-audit-workbook/releases">Releases</a>
+  <span class="sp">MIT licence · v0.1.0</span>
+</div></footer>
+</body>
+</html>

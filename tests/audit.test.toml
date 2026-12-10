@@ -1,0 +1,33 @@
+# Settings for the test suite only: a made-up site. Tests never touch the network.
+data_dir = "../.test-data"
+db_name = "test.db"
+
+[site]
+name = "Example"
+url = "https://www.example.com"
+brand_words = ["example"]
+
+[gsc]
+property = "sc-domain:example.com"
+
+[periods]
+drop_date = "2026-03-20"
+before = ["2026-03-02", "2026-03-19"]
+after = ["2026-03-21", "2026-04-07"]
+peak = ["2025-11-05", "2025-11-22"]
+queries = ["2026-01-05", "2026-04-06"]
+update_name = "the March 2026 core update"
+update_start = "2026-03-17"
+
+[pages]
+article_prefixes = ["/blog/"]
+hub_paths = ["/", "/blog/"]
+page_types = [["/blog/", "Blog article"]]
+
+[report]
+search_country = "US"
+
+[[clusters]]
+name = "Comparisons"
+intent = "Commercial (comparison)"
+patterns = ["-vs-", "-alternatives?/?$"]

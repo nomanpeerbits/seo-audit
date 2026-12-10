@@ -1,0 +1,78 @@
+# seo-audit-workbook settings for one website. Copy to audit.toml in a folder of its own (or run
+# `seo-audit init`), change what you need, and run every command from that folder.
+# Only [site] url and [periods] drop_date are required; everything else has a sensible default.
+
+data_dir = "data"          # database, Search Console pulls and working files (keep it out of git)
+db_name = "audit.db"
+
+[site]
+name = "Example"
+url = "https://example.com"                     # the main address, with or without www
+sitemap = "https://example.com/sitemap.xml"     # default: <url>/sitemap.xml
+brand_words = ["example"]                       # searches containing these are brand searches, left out of overlap checks
+other_hosts = []                                # e.g. ["staging.example.com"]: verify-wayback looks at these too
+
+[gsc]
+property = "sc-domain:example.com"              # or "https://example.com/" for a URL-prefix property
+credentials = ""                                # service-account or OAuth client JSON; default GOOGLE_APPLICATION_CREDENTIALS
+focus_country = ""                              # optional 3-letter code (usa, gbr, ind): a second daily series
+
+[periods]
+# The day traffic started to fall. The two 18-day windows either side of it are worked out from it,
+# unless you set them yourself below (dates are inclusive, YYYY-MM-DD).
+# Required: set it before the first run (init leaves it commented out on purpose).
+# drop_date = "2026-03-20"
+# before = ["2026-03-02", "2026-03-19"]
+# after = ["2026-03-21", "2026-04-07"]
+# peak = ["2025-11-05", "2025-11-22"]           # optional: the best weeks, shown next to before/after
+# last_year = ["2025-03-21", "2025-04-07"]      # default: the `after` window, one year earlier
+# queries = ["2026-01-05", "2026-04-06"]        # long window for each page's search list (overlap checks)
+# daily_from = "2026-02-19"                     # first day on the 'Daily around the drop' sheet
+# update_name = "the March 2026 core update"   # named in the checklist when Google crawled a page after it began
+# update_start = "2026-03-17"
+
+[pages]
+article_prefixes = ["/blog/"]                   # folders that hold articles
+hub_paths = ["/", "/blog/"]                     # list and section pages (never called 'thin')
+# Page type shown in the workbook: the first prefix that matches wins.
+page_types = [["/blog/category/", "Blog category"], ["/blog/", "Blog article"], ["/docs/", "Documentation"]]
+skip_wrong_title = []                           # pages whose title was read by hand and is fine
+exclude_patterns = []                           # regexes: addresses left out of the workbook, e.g. ["\\.md$"]
+thin_words = 300                                # pages with less text than this are 'thin'
+# content_sections = ["blog", "guides"]       # first folders that hold articles, for the author/date checks
+                                                # (default: blog, news, articles, guides, resources, docs, help, customers)
+# new_since = "2026-02-05"                      # pages published since: too early to judge (default: drop - 45 days)
+
+[team]
+# Who does what. These names appear in the Who column; the keys are used in the hand-written CSV inputs.
+dev = "Developer"
+content = "Content team"
+owner = "Site owner (decision)"
+srv = "Developer (hosting)"
+decider = "The site owner"                      # '<decider> to confirm' on rows that need a decision
+cms = "the CMS"                                 # 'Shorten the SEO title in the CMS'
+redirects_in = "the server or CDN redirect rules"
+
+[report]
+# title = "Example (example.com): why Google traffic fell, and what to fix"
+prepared_by = ""                                # e.g. "Your agency · Your name"; left out when empty
+search_country = "US"                           # 'Search Google (US) for ...' in the steps; "" for no country
+
+# Topic groups. Each page goes into the FIRST group whose pattern matches its path (regex, searched in
+# the path, e.g. "/blog/best-crm-tools/"). Pages that match nothing are grouped by their first folder.
+# Topic groups whose name starts with "competitor", "comparison" or "alternative", or contains " vs ", are totalled
+# together on the "Competitor page sets" rows (from data/extra-fixes.csv).
+[[clusters]]
+name = "Comparisons and alternatives"
+intent = "Commercial (comparison)"
+patterns = ["-vs-", "-alternatives?/?$", "-pricing/?$", "-reviews?/?$"]
+
+[[clusters]]
+name = "Buyer guides (best / top)"
+intent = "Commercial (buyer guide)"
+patterns = ["^/blog/(best|top)-"]
+
+[[clusters]]
+name = "How-to guides"
+intent = "Informational (how-to)"
+patterns = ["^/blog/how-to-"]

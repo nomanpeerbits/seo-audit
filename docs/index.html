@@ -1,0 +1,209 @@
+---
+layout: null
+title: "Why did my Google traffic drop? Free SEO audit for traffic drops"
+description: "Free, open-source SEO audit tool for Google traffic drops. Compares the weeks before and after the drop with your own Search Console data, checks every page live, and gives your team one Excel checklist with the proof on every row."
+image: /images/fix.png
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% seo %}
+<link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+<script>document.documentElement.classList.add("js")</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"seo-audit-workbook","applicationCategory":"DeveloperApplication",
+ "operatingSystem":"macOS, Windows, Linux","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/licenses/MIT",
+ "softwareVersion":"0.1.0","url":"https://spcaeo.github.io/seo-audit-workbook/","downloadUrl":"https://github.com/spcaeo/seo-audit-workbook",
+ "description":"Open-source SEO audit tool for Google traffic drops: crawl, Google Search Console API and live URL Inspection in one Excel workbook with an evidence-backed fix checklist."}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/logo.svg' | relative_url }}" alt="" width="30" height="30">seo-audit-workbook</a>
+  <nav aria-label="Main"><a href="#need">What you need</a><a href="#different">Why it's different</a><a href="#how">How it works</a><a href="{{ '/how-it-works.html' | relative_url }}">Docs</a></nav>
+  <a class="btn btn-line" href="https://github.com/spcaeo/seo-audit-workbook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg> GitHub</a>
+</div></header>
+
+<main id="main">
+<div class="wrap">
+  <section class="hero">
+    <h1>Your Google traffic fell. Here's why, page by page.</h1>
+    <div class="hero-row">
+    <p class="lede">A free, open-source audit that starts from <strong>the day your traffic dropped</strong>. It reads your own Search Console data, checks every page live, and gives your team <strong>one spreadsheet of fixes with the proof on every row</strong>.</p>
+    <div class="cta-row">
+      <a class="btn btn-ink" href="https://github.com/spcaeo/seo-audit-workbook/releases/download/v0.1.0/sample-workbook-made-up-site.xlsx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> See a sample workbook</a>
+      <div class="install"><code id="i1">pip install "seo-audit-workbook[gsc] @ git+https://github.com/spcaeo/seo-audit-workbook"</code><button class="copy" type="button" data-copy="i1" aria-label="Copy install command"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg> <span>Copy</span></button></div>
+    </div>
+    </div>
+
+    <figure class="chart-box" aria-label="Example: a site's daily clicks, before and after a drop">
+      <figcaption class="chart-cap"><span><b>Daily clicks from Google</b> on a made-up site, from the sample workbook</span><span>Before the drop: 5,746 clicks in 18 days. After: 3,318.</span></figcaption>
+      <svg class="chart" viewBox="0 0 1200 380" role="img" aria-labelledby="chart-t chart-d">
+<title id="chart-t">Daily clicks from Google, 1 February to 7 April</title>
+<desc id="chart-d">Clicks run at about 300 a day until 20 March, then fall by 42% and stay down.</desc>
+<line class="g" x1="56" x2="1176" y1="336.0" y2="336.0"/><text class="ax" x="46" y="340.0" text-anchor="end">0</text><line class="g" x1="56" x2="1176" y1="245.4" y2="245.4"/><text class="ax" x="46" y="249.4" text-anchor="end">100</text><line class="g" x1="56" x2="1176" y1="154.8" y2="154.8"/><text class="ax" x="46" y="158.8" text-anchor="end">200</text><line class="g" x1="56" x2="1176" y1="64.2" y2="64.2"/><text class="ax" x="46" y="68.2" text-anchor="end">300</text><text class="ax" x="56.0" y="366" text-anchor="middle">1 Feb</text><text class="ax" x="538.5" y="366" text-anchor="middle">1 Mar</text><text class="ax" x="1072.6" y="366" text-anchor="middle">1 Apr</text>
+<path class="after" d="M865.8,336.0 L865.8,155.7 L883.1,182.9 L900.3,162.1 L917.5,178.4 L934.8,161.2 L952.0,168.4 L969.2,182.0 L986.5,152.1 L1003.7,176.6 L1020.9,186.5 L1038.2,176.6 L1055.4,168.4 L1072.6,171.1 L1089.8,183.8 L1107.1,153.0 L1124.3,159.4 L1141.5,145.8 L1158.8,181.1 L1176.0,153.0 L1176.0,336.0 Z"/>
+<line class="dropline" x1="865.8" x2="865.8" y1="20" y2="336.0"/>
+<polyline class="line" pathLength="1" points="56.0,70.6 73.2,90.5 90.5,82.4 107.7,62.4 124.9,79.6 142.2,45.2 159.4,71.5 176.6,38.9 193.8,82.4 211.1,55.2 228.3,34.3 245.5,73.3 262.8,82.4 280.0,70.6 297.2,69.7 314.5,43.4 331.7,84.2 348.9,38.0 366.2,77.8 383.4,76.9 400.6,63.3 417.8,56.1 435.1,79.6 452.3,38.9 469.5,49.7 486.8,73.3 504.0,35.2 521.2,41.6 538.5,66.0 555.7,58.8 572.9,43.4 590.2,55.2 607.4,39.8 624.6,40.7 641.8,51.6 659.1,47.9 676.3,19.8 693.5,45.2 710.8,48.8 728.0,47.9 745.2,68.8 762.5,30.7 779.7,57.9 796.9,54.3 814.2,52.5 831.4,63.3 848.6,16.2 865.8,155.7 883.1,182.9 900.3,162.1 917.5,178.4 934.8,161.2 952.0,168.4 969.2,182.0 986.5,152.1 1003.7,176.6 1020.9,186.5 1038.2,176.6 1055.4,168.4 1072.6,171.1 1089.8,183.8 1107.1,153.0 1124.3,159.4 1141.5,145.8 1158.8,181.1 1176.0,153.0"/>
+<g class="note n1" transform="translate(880,34)"><text class="nt"><tspan class="big">20 Mar</tspan><tspan x="0" dy="22">Clicks fall 42% and stay down</tspan></text></g>
+</svg>
+      <ul class="finds" aria-label="What the audit found">
+        <li><a href="#outcome"><b>2</b> pages dropped out of Google, confirmed by a live check</a></li>
+        <li><a href="#outcome"><b>2</b> pairs of pages compete for the same searches</a></li>
+        <li><a href="#outcome"><b>11</b> pages lost ranking, each with the searches it lost</a></li>
+      </ul>
+    </figure>
+  </section>
+
+  <section class="band" id="need">
+    <h2>What you need to run it</h2>
+    <p class="intro">Less than most SEO tools. It runs on your computer, reads public pages, and only reads from Search Console.</p>
+    <div class="needs">
+      <div class="need req"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/><path d="m9 9 2 2-2 2m4 0h2"/></svg></div><h3>Your computer</h3><p class="tag">Required</p>
+        <ul><li>Python 3.11 or newer (Mac, Windows or Linux)</li><li>The site's address. Its sitemap and pages are read like a visitor would: no login, no plugin</li><li>The day traffic started to fall (or a migration went live)</li></ul></div>
+      <div class="need req"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9m-3 3 2.5 2.5M14.5 8.5 16.5 10.5"/></svg></div><h3>Search Console</h3><p class="tag">Required for Google's numbers</p>
+        <ul><li>Read-only access to the site's property</li><li>Either a service account added as a <em>Restricted</em> user (best for agencies), or sign in once with your own Google account</li><li>It never requests indexing or changes a setting</li></ul></div>
+      <div class="need"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg></div><h3>Optional extras</h3><p class="tag">Add them when you have them</p>
+        <ul><li>Core Web Vitals, Crawl stats and Page indexing numbers, saved from Search Console (no API exists for them)</li><li>Your decision on pages that compete, in a small CSV, after reading both</li></ul></div>
+      <div class="need no"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Never needed</h3><p class="tag">Nothing else to hand over</p>
+        <ul><li>Paid SEO tools or API keys</li><li>Access to your CMS, hosting or code</li><li>Google Analytics</li><li>Sending your data anywhere: it stays on your computer</li></ul></div>
+    </div>
+  </section>
+
+  <section class="band" id="different">
+    <h2>The usual answers don't explain a drop</h2>
+    <p class="intro">When traffic falls, people reach for the tools they have. Each one shows part of the picture.</p>
+    <div class="usual">
+      <div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></svg></div><h3>Crawler audits</h3><p>Hundreds of warnings and a health score. None of them is tied to the day you lost traffic, so you can't tell which ones matter.</p></div>
+      <div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6 6 4-4 8 8"/><path d="M15 16h6v-6"/></svg></div><h3>SEO suites</h3><p>They show that rankings fell, using their own estimates of your traffic. They rarely say what to change on which page.</p></div>
+      <div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg></div><h3>Search Console alone</h3><p>The real numbers, spread over a dozen reports. The indexing report can be a week old, and nothing is joined up.</p></div>
+    </div>
+    <p class="pivot">seo-audit-workbook starts from the drop, and <mark>every fix it lists carries its own proof.</mark></p>
+
+    <div class="cmp-wrap" style="margin-top:40px">
+    <table class="cmp">
+      <thead><tr><th scope="col"><span class="sr">What you get</span></th><th scope="col">Crawler audit</th><th scope="col">SEO suite</th><th scope="col">Search Console alone</th><th scope="col" class="us">seo-audit-workbook</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Compares the weeks before and after your drop</th><td class="n">No</td><td class="s">Rankings only</td><td class="s">By hand</td><td class="us y">Yes, per page and per search</td></tr>
+        <tr><th scope="row">Uses your own Google data</th><td class="n">No</td><td class="n">Estimates</td><td class="y">Yes</td><td class="us y">Yes, through the official API</td></tr>
+        <tr><th scope="row">Checks indexing live, page by page</th><td class="n">No</td><td class="n">No</td><td class="s">One page at a time</td><td class="us y">Every page, on the day you build</td></tr>
+        <tr><th scope="row">Finds pages that compete for the same searches</th><td class="s">By matching words</td><td class="s">Some</td><td class="n">No</td><td class="us y">From Google's own data</td></tr>
+        <tr><th scope="row">Says what to do, who does it, how to check it's done</th><td class="n">Generic tips</td><td class="n">Generic tips</td><td class="n">No</td><td class="us y">On every row</td></tr>
+        <tr><th scope="row">Checks its own report before you send it</th><td class="n">No</td><td class="n">No</td><td class="n">No</td><td class="us y">Yes, 4 checks</td></tr>
+        <tr><th scope="row">Cost and data</th><td class="s">Paid licence</td><td class="s">Monthly plan</td><td class="y">Free</td><td class="us y">Free, open source, runs on your computer</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="band" id="outcome">
+    <h2>The outcome: a checklist your team can start on Monday</h2>
+    <p class="intro">Not a report to interpret. Each row is one job, in order of priority, with the numbers that justify it. Below are three rows from the sample workbook.</p>
+    <div class="xl">
+      <div class="xl-bar"><span class="dots"><i></i><i></i><i></i></span>example.com - SEO audit.xlsx</div>
+      <div class="xl-scroll"><table>
+        <tr class="cl"><th></th><th>A</th><th>B</th><th>D</th><th>E</th><th>G</th><th>I</th><th>J</th><th>K</th></tr>
+        <tr class="hd"><td class="rn">1</td><th>ID</th><th>Priority</th><th>Page</th><th>Google numbers</th><th>What is wrong today</th><th>What to do</th><th>Who</th><th>How to check it is done</th></tr>
+        <tr><td class="rn">2</td><td><b>F001</b></td><td class="p-high">High</td><td>/blog/research-notes/</td>
+          <td class="ev">Before the drop: 41 views, position 6.5<br>After: 8 views, position 22.1<br>Views −80%</td>
+          <td class="ev">Live check 9 Apr: <b>not on Google</b> (crawled, not indexed). Nothing technical blocks it. 240 words; linked from 1 indexed page.</td>
+          <td><ol><li>Expand to 600+ words of its own, or merge and 301 it.</li><li>Link to it from /blog/lecture-notes/ and 2 more strong pages on the same topic.</li><li>Request indexing once.</li></ol></td>
+          <td>Content team</td><td>URL Inspection says "URL is on Google".</td></tr>
+        <tr><td class="rn">3</td><td><b>F005</b></td><td class="p-med">Medium</td><td>/blog/old-reading-list/ → /blog/book-notes/</td>
+          <td class="ev">Old address still shown by Google and linked from the site.</td>
+          <td class="ev">The address answers 404 (page not found), checked live.</td>
+          <td>Add a 301 from the old address to /blog/book-notes/.</td><td>Developer</td><td>The old address lands on the new page in one jump.</td></tr>
+        <tr><td class="rn">4</td><td><b>F010</b></td><td class="p-med">Medium</td><td>All page templates</td>
+          <td class="ev">Core Web Vitals, mobile: 8 good, 22 need improvement.</td>
+          <td class="ev">On phones, 22 of 30 pages load their main content in more than 2.5 s.</td>
+          <td><ol><li>Find the slowest element on the home page and one article.</li><li>Load the first image with priority, at the right size.</li></ol></td>
+          <td>Developer</td><td>Core Web Vitals shows pages moving to "Good" within 28 days.</td></tr>
+      </table></div>
+      <div class="tabs" aria-label="Sheets in the workbook"><span>Read me</span><span>Why traffic fell</span><span>Daily around the drop</span><span>Topic groups</span><span>Action plan</span><span class="on">Fix checklist</span><span>All pages</span><span>Redirects</span><span>Competing pages</span><span>Competing searches</span><span>Duplicate text</span><span>Dates</span><span>Google AI answers</span><span>…</span></div>
+    </div>
+    <p class="xl-key"><span>Evidence: numbers and live checks taken on the day the workbook was built</span></p>
+
+    <div class="outcomes">
+      <div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></div><h3>Know what caused the fall</h3><p>See which topics lost the most, whether brand searches held up, and whether pages left Google's index or slid down the results.</p></div>
+      <div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.4 3.3-5.5 6.5-5.5s5.9 2.1 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c1.9.8 3.2 2.6 3.5 5.2"/></svg></div><h3>Hand out the work</h3><p>Every row names who does it: content team, developer or site owner. The Action plan groups them by week, with effort that grows with the size of the job.</p></div>
+      <div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15"/><path d="M4 20v-5h5"/></svg></div><h3>Prove it worked</h3><p>Every row says how to check it's done. Run it again in a month on the same settings and compare the numbers.</p></div>
+    </div>
+  </section>
+
+  <section class="band" id="how">
+    <h2>How a run works</h2>
+    <p class="intro">Four commands. Try the sample first: <code>seo-audit demo</code> builds a full workbook from a made-up site, no Google account needed.</p>
+    <ol class="steps">
+      <li><h3>Set up the site</h3><p>Writes one settings file. Add the drop date and your Search Console access.</p><code>seo-audit init --site https://www.example.com</code></li>
+      <li><h3>Read the site</h3><p>Every page in the sitemap, its text and headings, and every internal link.</p><code>seo-audit all &amp;&amp; seo-audit links</code></li>
+      <li><h3>Read Google's data</h3><p>Clicks, views and searches per page, plus a live URL Inspection of every page.</p><code>seo-audit gsc-pull</code></li>
+      <li><h3>Build and check</h3><p>Writes the workbook, then reads it back and checks it against the data.</p><code>seo-audit build --out audit.xlsx</code></li>
+    </ol>
+  </section>
+
+  <section class="band">
+    <h2>Rules that keep it honest</h2>
+    <p class="intro">An audit is only useful if the team can trust every line of it.</p>
+    <ul class="rules">
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/></svg></span><div><b>Live checks over old reports</b><span>A page is called "not in Google" only when a live URL Inspection says so, never from the week-old indexing report alone.</span></div></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/></svg></span><div><b>Every number has a source</b><span>Each row's notes say where its numbers came from and on which day they were checked.</span></div></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/></svg></span><div><b>Human decisions are marked</b><span>Merging two pages is decided by a person after reading both. When the data disagrees with that decision, the row says so.</span></div></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/></svg></span><div><b>Checked before it's sent</b><span>The finished workbook is read back and checked against the data. A wrong number fails the build.</span></div></li>
+    </ul>
+  </section>
+
+  <section class="band faq" id="faq">
+    <h2>Questions</h2>
+    <details><summary>Why did my Google traffic drop?</summary><p>Usually one of a few things: a Google core update (rankings fall across whole topics while brand searches hold up), pages dropping out of the index, your own pages competing for the same searches, thin or near-copy pages, or something technical such as redirects and broken links. The workbook tells them apart with your data.</p></details>
+    <details><summary>Is it safe to run on a client's Search Console?</summary><p>Yes. It asks for read-only access and calls only two read endpoints: search analytics and URL Inspection. It never requests indexing, submits sitemaps or changes settings, and the data stays on your computer.</p></details>
+    <details><summary>How big a site can it handle?</summary><p>Google allows about 2,000 URL Inspections per property per day. Larger sites finish over a few days: each run carries on where the last one stopped.</p></details>
+    <details><summary>Does it work with WordPress, Webflow, Shopify or Next.js?</summary><p>Yes. It works from the sitemap and the public pages, so the platform doesn't matter. Name your CMS in the settings and the steps say where to make each change.</p></details>
+    <details><summary>Can I use it when traffic didn't drop?</summary><p>Yes. Set the date to the day a change went live (a migration, a redesign, a batch of new content) and the workbook compares the weeks before and after it.</p></details>
+  </section>
+
+  <section class="final" aria-labelledby="final-h">
+    <div>
+      <h2 id="final-h">See it on a made-up site in one minute.</h2>
+      <p>Install it, run the demo, and open the workbook it builds. No Google account needed until you point it at your own site.</p>
+      <div class="cta-row">
+        <div class="install"><code id="i2">seo-audit demo --out demo-workbook.xlsx</code><button class="copy" type="button" data-copy="i2" aria-label="Copy demo command"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg> <span>Copy</span></button></div>
+      </div>
+      <div class="cta-row" style="margin-top:14px">
+        <a class="btn btn-ink" href="https://github.com/spcaeo/seo-audit-workbook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9L12 3Z"/></svg> Star it on GitHub</a>
+        <a class="btn btn-line" href="{{ '/search-console.html' | relative_url }}">Set up Search Console access</a>
+      </div>
+    </div>
+    <div class="final-art" aria-hidden="true">
+      <div class="fa-bar">Fix checklist</div>
+      <ul>
+        <li class="done"><span class="id">F001</span><span class="t">Expand /blog/research-notes/</span><span class="bx"></span></li>
+        <li class="done"><span class="id">F003</span><span class="t">Merge the two Zettelkasten pages</span><span class="bx"></span></li>
+        <li class="done"><span class="id">F005</span><span class="t">301 /blog/old-reading-list/</span><span class="bx"></span></li>
+        <li><span class="id">F010</span><span class="t">Speed up the article template</span><span class="bx"></span></li>
+        <li><span class="id">F011</span><span class="t">Resubmit the sitemap</span><span class="bx"></span></li>
+      </ul>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/logo.svg' | relative_url }}" alt="" width="22" height="22">seo-audit-workbook</a>
+  <a href="{{ '/how-it-works.html' | relative_url }}">How it decides</a><a href="{{ '/search-console.html' | relative_url }}">Search Console setup</a><a href="{{ '/data-files.html' | relative_url }}">Data files</a><a href="https://github.com/spcaeo/seo-audit-workbook/releases">Releases</a>
+  <span class="sp">MIT licence · v0.1.0</span>
+</div></footer>
+<script>
+document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", async () => {
+  const t = document.getElementById(b.dataset.copy).textContent;
+  try { await navigator.clipboard.writeText(t); } catch (e) { return; }
+  const s = b.querySelector("span"); b.classList.add("done"); s.textContent = "Copied";
+  setTimeout(() => { b.classList.remove("done"); s.textContent = "Copy"; }, 1500);
+}));
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="seo-audit-workbook">
+  <rect width="32" height="32" rx="7" fill="#13233F"/>
+  <rect x="17" y="17" width="9" height="7" rx="1" fill="#FFE14D"/>
+  <path d="M6 12.5h20M6 18.5h20M6 24.5h20M16 7v19" stroke="#3B4F73" stroke-width="1.2"/>
+  <polyline points="5,9 11,9.5 15,11 18,21 27,22" fill="none" stroke="#FF6A5C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

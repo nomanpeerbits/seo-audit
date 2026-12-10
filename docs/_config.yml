@@ -1,0 +1,18 @@
+title: seo-audit-workbook
+description: "Free, open-source SEO audit tool for Google traffic drops: your own Search Console data, a live check of every page, and one Excel checklist with the proof on every row."
+url: "https://spcaeo.github.io"
+baseurl: "/seo-audit-workbook"
+lang: en
+author: Space-O Technologies
+logo: /assets/logo.svg
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-relative-links
+relative_links:
+  enabled: true
+  collections: false
+defaults:
+  - scope: { path: "" }
+    values: { layout: page }
+exclude: [images/README.md]
